@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मकर संक्रांति की शुभकामनाएं</title>
+    <!-- Google Fonts for Festive Hindi Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff5722;
+            --wa-green: #25D366;
+            --sky-blue: #87CEEB;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #87CEEB, #ffffff);
+            font-family: 'Kalam', cursive;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 100px; /* Ads ke liye space */
+        }
+
+        /* Floating Kites Animation */
+        .kite {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ffeb3b;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation: fly 12s infinite linear;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        .kite::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 30px;
+            background: rgba(0,0,0,0.2);
+            top: 40px; left: 20px;
+            transform: rotate(15deg);
+        }
+
+        @keyframes fly {
+            0% { transform: translate(-50px, 100vh) rotate(0deg); }
+            100% { transform: translate(110vw, -20vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        .sender-name {
+            font-size: 3em;
+            color: #d32f2f;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.9);
+            margin-top: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .main-gif {
+            width: 95%;
+            border: 8px solid #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin: 15px 0;
+        }
+
+        .input-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 10px;
+            border: 2px dashed #ff9800;
+        }
+
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            border: 2px solid #ff5722;
+            border-radius: 10px;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: 'Kalam', cursive;
+        }
+
+        .wa-button {
+            background-color: var(--wa-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .wa-icon {
+            width: 25px;
+            height: 25px;
+            margin-right: 10px;
+            fill: white;
+        }
+
+        /* Ad Section Styling */
+        .ad-wrapper {
+            margin-top: 30px;
+            padding: 10px;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Start Overlay */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ff5722, #bf360c);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .tap-msg {
+            font-size: 1.5em;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kites -->
+    <div class="kite" style="animation-delay: 0s; background: #FF5722;"></div>
+    <div class="kite" style="animation-delay: 4s; background: #4CAF50;"></div>
+    <div class="kite" style="animation-delay: 8s; background: #E91E63;"></div>
+
+    <!-- Parda (Overlay) -->
+    <div id="overlay" onclick="startApp()">
+        <div style="font-size: 60px;">🎈</div>
+        <h2 class="tap-msg">इसे खोलकर देखें...</h2>
+        <p>मकर संक्रांति का जादू!</p>
+    </div>
+
+    <div class="container">
+        <!-- Bhejne wale ka naam -->
+        <div id="from-name" class="sender-name"></div>
+        <h2 style="color: #bf360c; margin: 0;">की तरफ से आपको</h2>
+        
+        <img src="makarsankranti.gif" alt="Makar Sankranti" class="main-gif">
+        
+        <h1 style="color: #d32f2f; margin: 5px 0;">मकर संक्रांति की<br>हार्दिक शुभकामनाएं!</h1>
+
+        <!-- Music -->
+        <audio id="bg-music" loop>
+            <source src="makarsankranti.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Form -->
+        <div class="input-box">
+            <p style="font-size: 1.2em; color: #333; margin-top: 0;">यहाँ अपना नाम लिखें 👇</p>
+            <input type="text" id="userName" placeholder="अपना नाम यहाँ लिखें...">
+            
+            <button class="wa-button" onclick="shareOnWhatsApp()">
+                <svg class="wa-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.4-11.3 2.5-2.4 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                Share on WhatsApp
+            </button>
+        </div>
+
+        <!-- YAHAN AD CODE SHURU HOTA HAI (BOTTOM PAR) -->
+        <div class="ad-wrapper">
+            <script async="async" data-cfasync="false" src="https://pl28472884.effectivegatecpm.com/dff087d28b5814ced212d338f644d65b/invoke.js"></script>
+            <div id="container-dff087d28b5814ced212d338f644d65b"></div>
+        </div>
+        <!-- AD CODE KHATAM -->
+
+    </div>
+
+    <script>
+        // URL se bhejne wale ka naam lena
+        const urlParams = new URLSearchParams(window.location.search);
+        let senderName = urlParams.get('name');
+
+        if (senderName) {
+            document.getElementById('from-name').innerText = decodeURIComponent(senderName);
+        } else {
+            document.getElementById('from-name').innerText = "आपके दोस्त";
+        }
+
+        // Click hone par music aur animation shuru
+        function startApp() {
+            const music = document.getElementById('bg-music');
+            music.play();
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // WhatsApp share logic
+        function shareOnWhatsApp() {
+            const nameInput = document.getElementById('userName').value;
+            if (nameInput.trim() === "") {
+                alert("कृपया पहले अपना नाम लिखें!");
+                return;
+            }
+
+            const baseUrl = window.location.href.split('?')[0];
+            const finalUrl = baseUrl + "?name=" + encodeURIComponent(nameInput);
+            
+            const message = `✨ *${nameInput}* ने आपके लिए एक खास तोहफा भेजा है! ✨\n\nनीचे वाले नीले लिंक को टच करके देखें और गाना सुनें 👇\n\n${finalUrl}\n\n🚩 *मकर संक्रांति की हार्दिक शुभकामनाएं* 🚩`;
+            
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
